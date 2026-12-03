@@ -29,7 +29,7 @@ function Header() {
       </div>
       <nav className="subnav">
         <NavLink to="/list">Browse</NavLink>
-        <NavLink to="/guidelines">Submission Guidelines</NavLink>
+        <NavLink to="/guidelines">Guidelines &amp; Review</NavLink>
         <NavLink to="/funding">Funding Landscape</NavLink>
         <NavLink to="/implications">Reasons &amp; Implications</NavLink>
         <NavLink to="/about">About</NavLink>

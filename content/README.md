@@ -3,7 +3,7 @@
 Everything on the site comes from markdown files in this folder. You don't need to touch any React code.
 
 - `papers/*.md`: one file per paper. Adding a file adds the paper to the site automatically.
-- `reports/*.md`: the long-form pages (`funding`, `implications`, `guidelines`, `about`).
+- `reports/*.md`: the long-form pages (`guidelines`, `lifecycle`, `about`). The funding and implications pages are infographics in `public/infographics/`.
 
 Math uses LaTeX: `$inline$` and `$$display$$`.
 
@@ -70,6 +70,7 @@ Notes:
   - `implUnderstoodBy`: `;`-separated names of people who declare they understand why the proof works.
   - `understoodBy`: shorthand that adds the names to **both** lists.
   - `kernels` / `institutions`: the independent Lean kernels that accepted the proof, and how many institutions re-checked it.
+  - `readers`: optional number of reader claims ("I understand this" presses) to show. They don't affect the level.
   - `lean`, `statement`, `usedIn`, `note` are optional. Use `cited: yes` for a result cited from outside this site.
   - Writing `arXiv:2611.00213` in `source` links to that paper **and** makes its level count: citing a paper that is not Level 1 keeps yours out of Level 1.
 - **Levels:** 1 = someone understands the spec and proof of every own result, and every dependency is fully understood. 2 = every own spec is understood by someone, and at least one own proof is. 3 = everything else.

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import type { Paper, PaperResult } from '../types'
 import { UNDERSTANDING_AXES } from '../data/taxonomy'
 import { implUnderstood, specUnderstood } from '../data/results'
+import { claimKey, toggleClaim, useClaims } from '../data/claims'
 import Markdown, { InlineMath } from './Markdown'
 
 const ID_PATTERN = /(arXiv:\d{4}\.\d{5})/g
@@ -53,6 +54,24 @@ export function UnderstandingChip({ axis, people }: { axis: 'spec' | 'impl'; peo
   )
 }
 
+/** A like-style button: readers claim they understand a result. Claims don't change the level. */
+export function ReaderClaimButton({ paperId, result }: { paperId: string; result: PaperResult }) {
+  const key = claimKey(paperId, result.name)
+  const mine = useClaims().has(key)
+  const count = result.readerClaims + (mine ? 1 : 0)
+  return (
+    <button
+      type="button"
+      className={`chip chip-claim${mine ? ' chip-claim-on' : ''}`}
+      aria-pressed={mine}
+      onClick={() => toggleClaim(key)}
+      title="Claim that you understand this result's statement and proof. Claims are public and tied to a verified researcher account. They don't change the paper's level until a referee confirms them at re-evaluation."
+    >
+      {mine ? '✓ You understand this' : 'I understand this'} · {count}
+    </button>
+  )
+}
+
 export function resultsSummary(paper: Paper): string {
   const rs = paper.results
   if (rs.length === 0) return 'None declared'
@@ -89,6 +108,7 @@ export default function ResultsList({ paper }: { paper: Paper }) {
               <LeanChip result={r} />
               <UnderstandingChip axis="spec" people={r.specUnderstoodBy} />
               <UnderstandingChip axis="impl" people={r.implUnderstoodBy} />
+              <ReaderClaimButton paperId={paper.id} result={r} />
             </div>
             <div className="small muted">
               {r.leanName && (

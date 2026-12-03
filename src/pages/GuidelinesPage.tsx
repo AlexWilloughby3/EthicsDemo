@@ -1,15 +1,32 @@
+import { useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
 import { LevelBadge } from '../components/Badges'
 import { LEVEL_ORDER, LEVELS } from '../data/taxonomy'
 import { UnderstandingChip } from '../components/ResultsList'
 import Markdown from '../components/Markdown'
 import { getReport } from '../data/reports'
 
+const STAGES = [
+  { name: 'Upload', detail: 'Lean results + authors’ declarations' },
+  { name: 'Peer review', detail: 'Referees test the declarations' },
+  { name: 'Listed', detail: 'Level computed; readers can claim' },
+  { name: 'Re-evaluation', detail: 'At most every 6 months' },
+]
+
+/** Submission guidelines and the review lifecycle, on one page. */
 export default function GuidelinesPage() {
+  const { hash } = useLocation()
+
+  // HashRouter doesn't scroll to in-page anchors on its own.
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView()
+  }, [hash])
+
   return (
     <div className="report">
-      <h1>Submission Guidelines</h1>
+      <h1>Guidelines &amp; Review</h1>
 
-      <h2>How each result is labeled</h2>
+      <h2 id="labels">How each result is labeled</h2>
       <table className="levels-table">
         <tbody>
           <tr>
@@ -45,7 +62,7 @@ export default function GuidelinesPage() {
         </tbody>
       </table>
 
-      <h2>Understanding levels</h2>
+      <h2 id="levels">Understanding levels</h2>
       <p>
         Levels are <strong>computed</strong> from the declarations, not chosen by authors. The rule is strict: citing a
         result whose proof no one understands keeps a paper out of Level 1.
@@ -63,7 +80,22 @@ export default function GuidelinesPage() {
         </tbody>
       </table>
 
-      <Markdown>{getReport('guidelines')}</Markdown>
+      <Markdown anchors>{getReport('guidelines')}</Markdown>
+
+      <h2 id="lifecycle">Review &amp; lifecycle</h2>
+      <ol className="lifecycle">
+        {STAGES.map((s) => (
+          <li key={s.name}>
+            <strong>{s.name}</strong>
+            <span className="small muted">{s.detail}</span>
+          </li>
+        ))}
+      </ol>
+      <p className="small muted lifecycle-note">
+        Levels can move up or down at any stage after listing, as declarations are added, withdrawn, or
+        successfully challenged.
+      </p>
+      <Markdown anchors>{getReport('lifecycle')}</Markdown>
     </div>
   )
 }

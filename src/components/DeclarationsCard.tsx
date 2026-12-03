@@ -1,5 +1,23 @@
+import { Link } from 'react-router-dom'
 import type { Paper } from '../types'
+import { claimKey, useClaims } from '../data/claims'
 import { InlineMath } from './Markdown'
+
+/** Total reader claims across the paper's results, kept apart from reviewed declarations. */
+function ReaderClaimsLine({ paper }: { paper: Paper }) {
+  const mine = useClaims()
+  const total = paper.results.reduce(
+    (n, r) => n + r.readerClaims + (mine.has(claimKey(paper.id, r.name)) ? 1 : 0),
+    0,
+  )
+  if (total === 0) return null
+  return (
+    <p className="small muted reader-claims-line">
+      Plus {total} reader claim{total === 1 ? '' : 's'} of understanding, not yet reviewed.{' '}
+      <Link to="/guidelines#reader-claims">How claims count ›</Link>
+    </p>
+  )
+}
 
 /**
  * Who has put their name to what. If a result turns out to be wrong or mis-specified,
@@ -54,6 +72,7 @@ export default function DeclarationsCard({ paper }: { paper: Paper }) {
           })}
         </ul>
       )}
+      <ReaderClaimsLine paper={paper} />
     </div>
   )
 }

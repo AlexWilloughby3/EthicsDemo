@@ -43,6 +43,7 @@ function parseResults(body: string): PaperResult[] {
       institutions: Number(kv.institutions ?? 0),
       specUnderstoodBy: [...new Set([...both, ...names(kv.specUnderstoodBy)])],
       implUnderstoodBy: [...new Set([...both, ...names(kv.implUnderstoodBy)])],
+      readerClaims: Number(kv.readers ?? 0),
       note: kv.note,
     })
   }

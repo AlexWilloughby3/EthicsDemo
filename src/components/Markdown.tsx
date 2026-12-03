@@ -1,4 +1,5 @@
-import ReactMarkdown from 'react-markdown'
+import type { ReactNode } from 'react'
+import ReactMarkdown, { type Components } from 'react-markdown'
 import remarkMath from 'remark-math'
 import rehypeKatex from 'rehype-katex'
 
@@ -18,10 +19,27 @@ function normalizeDisplayMath(src: string): string {
     .join('')
 }
 
-export default function Markdown({ children }: { children: string }) {
+function textOf(node: ReactNode): string {
+  if (typeof node === 'string' || typeof node === 'number') return String(node)
+  if (Array.isArray(node)) return node.map(textOf).join('')
+  return ''
+}
+
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
+
+/** `## Reader claims` gets id="reader-claims", so pages can link to sections. */
+const headingIds: Components = {
+  h2: ({ children }) => <h2 id={slug(textOf(children))}>{children}</h2>,
+}
+
+export default function Markdown({ children, anchors }: { children: string; anchors?: boolean }) {
   return (
     <div className="md">
-      <ReactMarkdown remarkPlugins={remarkPlugins} rehypePlugins={rehypePlugins}>
+      <ReactMarkdown
+        remarkPlugins={remarkPlugins}
+        rehypePlugins={rehypePlugins}
+        components={anchors ? headingIds : undefined}
+      >
         {normalizeDisplayMath(children)}
       </ReactMarkdown>
     </div>

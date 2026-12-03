@@ -23,6 +23,7 @@ export interface PaperResult {
   institutions: number // institutions that independently re-checked it
   specUnderstoodBy: string[] // people who declare the statement says what is intended
   implUnderstoodBy: string[] // people who declare they understand why the proof works
+  readerClaims: number // readers (not authors or referees) who claim understanding; not yet reviewed
   note?: string
 }
 

@@ -8,3 +8,4 @@
 - **Specification:** only if you have read the formal statement and confirmed it says what the paper claims.
 - **Proof:** only if you could explain why it works without appealing to "Lean accepted it."
 - Declarations can be withdrawn in a later version, and the paper's level is recomputed.
+- Readers who aren't authors can also claim understanding of a result. These claims count only once a referee confirms them. See [Reader claims](#/guidelines#reader-claims) below.

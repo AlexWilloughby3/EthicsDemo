@@ -146,7 +146,27 @@ a:hover { text-decoration: underline; }
 .report td, .report th { border: 1px solid var(--border); padding: 6px 10px; }
 .levels-table td:first-child { white-space: nowrap; }
 
+/* ---------- Reader claims ---------- */
+.chip-claim { background: #fff; color: var(--muted); border-color: var(--border); cursor: pointer; font-family: inherit; }
+.chip-claim:hover { border-color: #999; color: var(--text); }
+.chip-claim-on { color: var(--link); border-color: #9fb7e0; background: #f3f7fd; }
+.reader-claims-line { margin: 8px 0 0; }
+.reeval { margin-top: 6px; }
+
+/* ---------- Lifecycle ---------- */
+.lifecycle { list-style: none; padding: 0; margin: 12px 0 4px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; counter-reset: stage; }
+.lifecycle li { display: flex; flex-direction: column; border: 1px solid var(--border); background: var(--panel); padding: 6px 12px; position: relative; }
+.lifecycle li::before { counter-increment: stage; content: counter(stage); font-size: 0.7rem; color: var(--muted); }
+.lifecycle li:not(:last-child)::after { content: '→'; position: absolute; right: -17px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+.lifecycle-note { margin-top: 4px; }
+
 @media (max-width: 800px) {
   .abs-layout, .reader-layout { grid-template-columns: 1fr; }
   .toc-sticky { position: static; }
+  .lifecycle { grid-template-columns: 1fr; gap: 6px; }
+  .lifecycle li::after { display: none; }
 }
+
+/* Funding / implications pages: full-width infographic images */
+.infographic { max-width: 900px; margin: 0 auto; }
+.infographic img { display: block; width: 100%; height: auto; margin-bottom: 16px; border: 1px solid var(--border); }
